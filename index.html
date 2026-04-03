@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Cricket AI</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>HAND CRICKET</h1>
+            <p>Player 1 (Left) vs Player 2 (Right)</p>
+        </header>
+        
+        <main>
+            <div class="game-board">
+                <!-- Player 1 Stats -->
+                <div class="player-card" id="player1-card">
+                    <h2>Player 1</h2>
+                    <div class="role batsman" id="p1-role">Batsman</div>
+                    <div class="score">Score: <span id="p1-score">0</span></div>
+                    <div class="thrown">Throw: <span id="p1-thrown">-</span></div>
+                </div>
+
+                <!-- Video Area -->
+                <div class="video-container">
+                    <video class="input_video" style="display: none;" playsinline></video>
+                    <!-- the video will remain hidden while canvas will draw the frames and landmarks -->
+                    <canvas class="output_canvas" width="640" height="480"></canvas>
+                    <div class="overlay-text" id="status-text">Loading Camera...</div>
+                    <div class="countdown" id="countdown-text"></div>
+                </div>
+
+                <!-- Player 2 Stats -->
+                <div class="player-card" id="player2-card">
+                    <h2>Player 2</h2>
+                    <div class="role bowler" id="p2-role">Bowler</div>
+                    <div class="score">Score: <span id="p2-score">0</span></div>
+                    <div class="thrown">Throw: <span id="p2-thrown">-</span></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="play-btn" class="primary-btn" disabled>Play Round (Space)</button>
+                <button id="reset-btn" class="secondary-btn">Reset Match</button>
+            </div>
+            
+            <div class="log-container">
+                <h3>Match Log</h3>
+                <ul id="match-log"></ul>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
